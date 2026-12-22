@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-look="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Verdant Watch</title>
+<meta name="description" content="A free, open-source daily tracker that lives in a landscape. Log workouts, meals, spending, study, work, people, a skill and sleep; set goals; get a weekly, monthly and yearly wrapped. Works offline, and your data stays yours.">
+<meta name="theme-color" content="#0d1a13">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-win="normal">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="footage" aria-hidden="true"><video id="vidA" muted loop playsinline preload="auto"></video><video id="vidB" muted loop playsinline preload="auto"></video><img id="still" alt=""><div id="grade"></div></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"></div>
+
+<div class="desk" id="desk">
+<header class="topbar">
+  <button class="brand" data-act="win" data-w="normal" title="Show the ledger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9M12 9c0-3 2-5 5-5 0 3-2 5-5 5zM12 13c0-3-2-5-5-5 0 3 2 5 5 5zM8 21h8"/></svg>Verdant</button>
+  <button type="button" class="status" id="status" data-s="link" data-act="sync-open">Opening</button>
+  <div class="quick">
+    <button class="qbtn caps" id="wrapchip" data-act="wrap-open" hidden><span id="wrapchip-l">Wrapped</span></button>
+    <button class="qbtn caps" data-act="saver" title="Hide everything and show the lake with a large clock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>Screen saver</button>
+    <button class="qbtn caps hide-s" data-act="win" data-w="min" title="Hide or show the ledger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg><span id="lakelabel">Show the lake</span></button>
+  </div>
+  <nav class="pill-nav" aria-label="Views">
+    <button class="seg caps" data-act="nav" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Today</button>
+    <button class="seg caps" data-act="nav" data-v="activity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>Activity</button>
+    <button class="seg caps" data-act="nav" data-v="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z"/></svg>Goals</button>
+    <button class="seg caps" data-act="nav" data-v="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"/></svg>Review</button>
+    <button class="seg caps" data-act="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4"/></svg>Settings</button>
+  </nav>
+</header>
+
+<div class="stage">
+ <section class="hero" aria-label="Today at a glance">
+   <div class="hero-top"><span id="hero-time">00:00</span><span class="caps" id="hero-date"></span></div>
+   <h1 id="hero-h">The day is still open.</h1>
+   <p id="hero-sub"></p>
+   <div class="hero-acts">
+     <button class="cta" data-act="new"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i>Log something</button>
+     <button class="round" data-act="saver" title="Screen saver" aria-label="Start the screen saver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+     <button class="round hide-s" data-act="win" data-w="min" title="Hide or show the ledger" aria-label="Hide or show the ledger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></button>
+     <button class="round hide-s" data-act="fullscreen" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+   </div>
+   <div class="stats" id="hero-stats"></div>
+   <div class="hcards" id="herocards">
+     <section class="hcard" aria-label="Today's frond"><div class="frondrow"><svg viewBox="0 0 200 240" id="frond" role="img" aria-label="Today's frond"></svg><div><span class="caps dim">Fig. 01</span><h2>Today's frond</h2><p class="dim" id="frondcap">One leaf per area. It fills as that target does.</p></div></div></section>
+     <section class="hcard" id="w-timer" hidden aria-label="Timer"><span class="caps dim" id="w-timer-name">Timer</span><div class="w-run" style="margin-top:6px"><b data-timer></b><button class="btn pri" data-act="timer-stop">Stop and log</button></div></section>
+     <section class="hcard" id="w-omens" aria-label="What is left"><span class="caps dim">What is left</span><div id="omens" style="margin-top:6px"></div></section>
+     <section class="hcard" id="w-goalsbox" aria-label="Next goals"><span class="caps dim">Next goals</span><div id="w-goals" style="margin-top:6px"></div></section>
+   </div>
+ </section>
+
+ <section class="panel" id="window" aria-label="Ledger">
+   <div class="content" id="content">
+
+    <div class="view" id="view-today">
+      <div class="chap"><span class="caps">The day's ledger</span><span class="caps cnt">01 / 04</span></div>
+      <div class="vhead"><h1 id="today-h">Today.</h1><span class="sub" id="today-date"></span>
+        <div class="tools"><button class="btn quiet" data-act="day" data-d="-1" aria-label="Previous day">&lsaquo;</button><button class="btn quiet" data-act="day" data-d="1" aria-label="Next day" id="daynext">&rsaquo;</button><button class="btn pri" data-act="new">New entry</button></div></div>
+      <table class="rec" id="rec-areas"><thead><tr><th>Area</th><th>Today</th><th>Progress</th><th>Status</th><th class="c-spark">Last 7 days</th><th class="c-last">Latest</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="areas"></tbody></table>
+      <p class="figcap"><span class="caps">Fig. 02</span><i></i><span>Eight areas against their daily targets</span></p>
+    </div>
+
+    <div class="view" id="view-activity" hidden>
+      <div class="chap"><span class="caps">Field notes</span><span class="caps cnt">02 / 04</span></div>
+      <div class="vhead"><h1>Activity.</h1><span class="sub" id="act-date"></span>
+        <div class="tools"><button class="btn quiet" data-act="day" data-d="-1" aria-label="Previous day">&lsaquo;</button><button class="btn quiet" data-act="day" data-d="1" aria-label="Next day">&rsaquo;</button><button class="btn pri" data-act="new">New entry</button></div></div>
+      <div id="loglist"></div>
+    </div>
+
+    <div class="view" id="view-goals" hidden>
+      <div class="chap"><span class="caps">The long view</span><span class="caps cnt">03 / 04</span></div>
+      <div class="vhead"><h1>Goals.</h1><span class="sub">Month, six months, year and trips</span></div>
+      <p class="lede">A goal can count itself from your log, such as study hours or workout sessions, or you can step it by hand.</p>
+      <div class="board" id="board"></div>
+    </div>
+
+    <div class="view" id="view-review" hidden>
+      <div class="chap"><span class="caps">Seven days observed</span><span class="caps cnt">04 / 04</span></div>
+      <div class="vhead"><h1>Review.</h1><span class="sub">Each cell is that day's total. Greener is closer to target.</span></div>
+      <div class="mx-wrap" id="matrix"></div>
+      <h2 class="sec-h">Wrapped</h2>
+      <p class="lede">What a week, month or year added up to: what you did, where you excelled or lacked, where the time went, and what to aim for next. One is offered at the top when each ends.</p>
+      <div class="wbtns" id="wbtns"></div>
+      <h2 class="sec-h">Patterns in the last 14 days</h2>
+      <div id="patterns"></div>
+    </div>
+   </div>
+
+   <aside class="drawer" id="drawer" hidden aria-label="Area details"></aside>
+ </section>
+</div>
+</div>
+
+<div class="saver" id="saver" aria-hidden="true"><div class="sv"><div class="sv-time" id="sv-time">00:00</div><div class="sv-date" id="sv-date"></div><div class="sv-segs" id="sv-segs"></div><div class="sv-note" id="sv-note"></div></div></div>
+
+<div class="wrap" id="wrap" hidden role="dialog" aria-modal="true" aria-labelledby="wrap-title">
+  <div class="wrap-top"><span class="caps" id="wrap-title">Wrapped</span><button class="qbtn caps" data-act="wrap-close">Close</button></div>
+  <div class="wrap-track" id="wrap-track"></div>
+  <div class="wrap-nav"><button class="round" data-act="wrap-prev" aria-label="Previous slide">&lsaquo;</button><span class="caps" id="wrap-dots"></span><button class="round" data-act="wrap-next" aria-label="Next slide">&rsaquo;</button></div>
+</div>
+<div class="sheet-wrap" id="sheetwrap" hidden><form class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-h" novalidate></form></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;margin:0;padding:24px;background:#0d1a13;color:#f3f6e6;font:16px/1.5 sans-serif;text-align:center">Verdant Watch needs JavaScript to run. Nothing you log ever leaves this device unless you turn on sync.</p></noscript>
+<script src="js/vendor/qrcode.js"></script>
+<script src="js/store.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

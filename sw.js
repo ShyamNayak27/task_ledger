@@ -1,12 +1,12 @@
 /*
- * Verdant Watch service worker: makes the app open with no connection.
+ * Thrive service worker: makes the app open with no connection.
  *
  * Every file of the app is cached on first visit. After that, pages load from
  * the cache straight away and the cache is refreshed in the background, so an
  * update shows up the next time the app is opened. Requests to other sites
  * (the optional sync database) are never touched.
  */
-const CACHE = 'verdant-watch-v1';
+const CACHE = 'thrive-v1';
 const FILES = [
   './',
   'index.html',

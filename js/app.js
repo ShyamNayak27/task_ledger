@@ -1,5 +1,5 @@
 /*
- * Verdant Watch: the interface.
+ * Thrive: the interface.
  *
  * One plain script, no framework and no build step. Sections, in order:
  *   helpers, areas, state, storage and sync, goals, render, wrapped,
@@ -571,7 +571,7 @@
     } else if (a === 'sync-code') {
       const c = Store.sync.readCode(d.code);
       if (!c) {
-        $('#ferr').textContent = 'That is not a Verdant Watch setup link or pairing link.';
+        $('#ferr').textContent = 'That is not a Thrive setup link or pairing link.';
         return;
       }
       sh.incoming = c;
@@ -629,7 +629,7 @@
     const blob = new Blob([JSON.stringify(Store.backup.export())], { type: 'application/json' }),
       a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'verdant-watch-backup-' + today() + '.json';
+    a.download = 'thrive-backup-' + today() + '.json';
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -642,7 +642,7 @@
       toast(n ? n + ' record' + (n === 1 ? '' : 's') + ' restored' : 'Nothing new in that backup');
     } catch (e) {
       toast(
-        e && e.message && !/JSON/.test(e.message) ? e.message : 'That file is not a Verdant Watch backup.'
+        e && e.message && !/JSON/.test(e.message) ? e.message : 'That file is not a Thrive backup.'
       );
     }
   }

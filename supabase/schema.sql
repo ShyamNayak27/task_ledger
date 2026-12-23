@@ -1,4 +1,4 @@
--- Verdant Watch: optional sync backend for Supabase (or any Postgres behind PostgREST).
+-- Thrive: optional sync backend for Supabase (or any Postgres behind PostgREST).
 --
 -- Run this once in the SQL editor of your own project. It creates:
 --   * a private schema holding two tables that the public API cannot reach, and

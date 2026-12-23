@@ -1,12 +1,12 @@
-# Verdant Watch
+# Thrive
 
 A free, open-source daily tracker that lives in a landscape.
 
-**[Open the app](https://shyamnayak27.github.io/task_ledger/)** · no account, no subscription, works offline
+**[Open the app](https://shyamnayak27.github.io/thrive/)** · no account, no subscription, works offline
 
-![Verdant Watch on a laptop at noon: a flowering meadow above the sea, with today's ledger of eight areas](docs/desktop-day.jpg)
+![Thrive on a laptop at noon: a flowering meadow above the sea, with today's ledger of eight areas](docs/desktop-day.jpg)
 
-Most habit and life trackers want a monthly fee and an account, and they keep your days on their servers. Verdant Watch is one web page. It costs nothing, it has no sign-up, it runs with no connection, and what you log stays on your device unless you choose to sync it through a database that you own.
+Most habit and life trackers want a monthly fee and an account, and they keep your days on their servers. Thrive is one web page. It costs nothing, it has no sign-up, it runs with no connection, and what you log stays on your device unless you choose to sync it through a database that you own.
 
 It is meant to be left open: on a laptop it reads as a wallpaper with a ledger on it, and on a phone it installs like any other app.
 
@@ -53,11 +53,11 @@ The app is a web page that can be installed, so there is nothing to download fro
 
 After the first visit it opens with no connection.
 
-<img src="docs/phone-today.jpg" alt="Verdant Watch on a phone at dusk" width="260"> <img src="docs/phone-log.jpg" alt="Logging a workout on a phone" width="260">
+<img src="docs/phone-today.jpg" alt="Thrive on a phone at dusk" width="260"> <img src="docs/phone-log.jpg" alt="Logging a workout on a phone" width="260">
 
 ## Using it
 
-1. Open the [app](https://shyamnayak27.github.io/task_ledger/) (or your own copy, see below). There is nothing to sign up for.
+1. Open the [app](https://shyamnayak27.github.io/thrive/) (or your own copy, see below). There is nothing to sign up for.
 2. On **Today**, tap an area, such as Workout, and fill in the short form. Use the timer on timed areas, and the water counter for water.
 3. Set targets and goals under **Goals**. Goals can count themselves from your log or be stepped by hand.
 4. Check **Review** for the last seven days and the patterns in them. **Wrapped** appears by itself when a week, month or year ends.
@@ -99,8 +99,8 @@ Free Supabase projects are paused after a week without activity. Opening the tra
 There is no build step and no dependency to install.
 
 ```sh
-git clone https://github.com/ShyamNayak27/task_ledger.git
-cd task_ledger
+git clone https://github.com/ShyamNayak27/thrive.git
+cd thrive
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
@@ -134,7 +134,7 @@ Issues and pull requests are welcome. Please keep it free of frameworks, build s
 
 ## Credits and license
 
-Verdant Watch is released under the [MIT license](LICENSE).
+Thrive is released under the [MIT license](LICENSE).
 
 - [Lexend](https://www.lexend.com) typeface, SIL Open Font License (`fonts/OFL.txt`)
 - [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) by Kazuhiko Arase, MIT license

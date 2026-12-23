@@ -1,5 +1,5 @@
 /*
- * Verdant Watch: storage and sync.
+ * Thrive: storage and sync.
  *
  * Everything you log is written to this device first (IndexedDB), so the app
  * works with no connection at all. Sync is optional: when a device is linked
@@ -211,7 +211,7 @@
     VW_FULL: 'This database has reached its limit of trackers.',
     VW_VAULT_FULL: 'This tracker has reached the size limit of its database.',
     VW_BAD_KEY: 'That pairing code is not valid.',
-    VW_NO_SCHEMA: 'This database has not been set up for Verdant Watch yet. Run supabase/schema.sql in it.',
+    VW_NO_SCHEMA: 'This database has not been set up for Thrive yet. Run supabase/schema.sql in it.',
   };
   const explain = (e) =>
     EXPLAIN[e && e.code] ||
@@ -450,7 +450,7 @@
         Object.keys(obj.settings || {}).forEach((name) =>
           list.push({ k: 's:' + name, v: obj.settings[name], m: m })
         );
-      } else throw new Error('That file is not a Verdant Watch backup.');
+      } else throw new Error('That file is not a Thrive backup.');
       const out = [];
       list.forEach((row) => {
         if (!row || typeof row.k !== 'string' || !/^[edgs]:./.test(row.k)) return;

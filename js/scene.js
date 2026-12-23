@@ -1,5 +1,5 @@
 /*
- * Verdant Watch: the living wallpaper.
+ * Thrive: the living wallpaper.
  *
  * VW.Scene draws the landscape behind the tracker: a WebGL fragment shader for
  * the sky, water and land, with a 2D canvas on top for leaves, fireflies, reeds
